@@ -1,58 +1,38 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
-import { Suspense } from "react";
+import Link from "next/link"
+import Image from "next/image"
+import Turf from "@/assets/turf.jpg"
 
-export default function Home() {
+export default function Landing() {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
+    <div className='h-screen bg-[#0B1220]'>
+      <nav className='z-10 flex items-center justify-evenly p-3 backdrop-blur-md border-b-2 border-b-[#1E293B] sticky hrefp-0 w-screen bg-[#0B1220] opacity-75'> 
+        <div>
+          <Link href='/' className='text-[#A3FF12]'>Glide</Link>
+        </div>
+        <div className='flex items-center gap-7 '>
+          <Link href='/client/register' className='text-white'> Sign Up</Link>
+          <Link href='/client/store' className=' p-2 bg-[#A3FF12] text-[#0B1220] rounded-md'>Search Turf Now</Link>
         </div>
 
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
-          </p>
-          <ThemeSwitcher />
-        </footer>
-      </div>
-    </main>
-  );
+      </nav>
+
+      <section className=' absolute top-0 w-screen h-auto'>
+        <div className=' h-auto'>
+          <Image src={Turf} alt="Image not found!" className='w-screen h-screen object-cover' />
+        </div>
+        <div className='absolute top-[40%] text-white text-center w-full p-2'>
+          <div>
+            <h1 className='text-5xl'>Glide</h1>
+          </div>
+          <div className='text-3xl mt-5'>
+            <span>Book your </span>
+            <span>Turf Instantly</span>
+          </div>
+          <div className='mt-10'>
+            <Link href='/client/login' className=' p-2 bg-[#A3FF12] text-[#0B1220] rounded-md'>Get Started</Link>
+          </div>
+       </div>
+      </section>
+    </div>
+  )
 }
