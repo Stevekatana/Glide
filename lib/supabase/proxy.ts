@@ -51,17 +51,19 @@ export async function updateSession(request: NextRequest) {
   );
 
   // Do not run code between createServerClient and
-  // supabase.auth.getClaims().
-  const { data } = await supabase.auth.getClaims();
-  const user = data?.claims;
+  // supabase.auth.getUser().
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
   const isHomePage = pathname === "/";
+  const isAuthConfirmRoute = pathname.startsWith("/auth/confirm");
   const isPublicAuthRoute =
     pathname.startsWith("/client/login") ||
     pathname.startsWith("/client/register") ||
     pathname.startsWith("/owner/login") ||
-    pathname.startsWith("/owner/register");
+    pathname.startsWith("/owner/register")
 
   const isClientProtected =
     pathname.startsWith("/client") && !isPublicAuthRoute;
@@ -84,7 +86,7 @@ export async function updateSession(request: NextRequest) {
     return redirectWithCookies(request, destination, supabaseResponse);
   }
 
-  if (isHomePage) {
+  if (isHomePage || isAuthConfirmRoute) {
     return supabaseResponse;
   }
 

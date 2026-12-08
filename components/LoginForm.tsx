@@ -36,9 +36,9 @@ export default function first({role = "client"}) {
           // 2. Extra verification guard: double-check User Metadata roles if necessary
           if (data?.user) {
             if (role === 'client') {
-              navigate.replace('/client/store');
+              navigate.push('/client/store');
             } else if (role === 'owner') {
-              navigate.replace('/owner/dashboard');
+              navigate.push('/owner/dashboard');
             }
           }
 
